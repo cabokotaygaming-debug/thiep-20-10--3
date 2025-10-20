@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc mừng 20/10</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #000;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      perspective: 1000px;
+      cursor: none;
+    }
+
+    .word {
+      position: absolute;
+      color: #ff66cc;
+      font-size: 20px; /* chữ to hơn */
+      opacity: 0.85;
+      white-space: nowrap;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+      text-shadow: 0 0 8px #ff66cc;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const words = [
+      "Chúc mừng Ngày Phụ nữ Việt Nam 20/10!",
+      "Chúc bạn luôn xinh đẹp 💖",
+      "Chúc bạn hạnh phúc và rạng rỡ 🌸",
+      "Chúc bạn ngày 20/10 thật ý nghĩa!",
+      "Happy Women's Day 💐",
+      "Tỏa sáng như chính bạn!",
+      "Mãi là bông hoa đẹp nhất 💕"
+    ];
+
+    const count = 100;
+    const elements = [];
+
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement("div");
+      el.className = "word";
+      el.innerText = words[Math.floor(Math.random() * words.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.top = Math.random() * 100 + "vh";
+      el.style.transform = `translateZ(${(Math.random() - 0.5) * 800}px) rotateY(${Math.random() * 360}deg)`;
+      document.body.appendChild(el);
+      elements.push(el);
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+      elements.forEach((el, i) => {
+        const depth = (i / count) * 1000 - 500;
+        el.style.transform = `translateZ(${depth}px) rotateY(${x * 30}deg) rotateX(${-y * 30}deg)`;
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
